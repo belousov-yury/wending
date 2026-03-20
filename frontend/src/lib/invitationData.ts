@@ -8,13 +8,21 @@ export type RSVPAnswers = {
 };
 
 export const invitationData = {
-  coupleTitle: "Николай и Юлия",
-  heroTagline: "Дорогие гости!",
+  coupleTitle: "Дорогие гости!",
+  heroTagline: "",
   heroText:
     "Мы будем рады разделить этот день с вами. Пожалуйста, подтвердите ваше присутствие — и если нужно, оставьте пожелания.",
-  dateText: "20 июля 2026, в 16:00",
-  locationText: "Ресторан «Вендинг», г. Москва",
+  dateText: "2 июля 2026, в 16:00",
+  locationText: "Ресторан «Вендинг», г. Бийск",
   dressCodeText: "Dress code: элегантный вечерний стиль",
+  dressCodePalette: [
+    { label: "", color: "#5C4536" },
+    { label: "", color: "#856A58" },
+    { label: "", color: "#D8CCB5" },
+    { label: "", color: "#E1D4C6" },
+    { label: "", color: "#AFBEA5" },
+    { label: "", color: "#5D6844" },
+  ],
   programTitle: "Программа дня",
   programItems: [
     { time: "15:30", text: "Сбор гостей, приветственный напиток" },
