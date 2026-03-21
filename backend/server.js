@@ -48,6 +48,7 @@ function enqueuePersist() {
   writeQueue = writeQueue.then(() =>
     fs.promises.writeFile(storeFile, JSON.stringify(rsvpSubmissions, null, 2), "utf8"),
   );
+  console.log(writeQueue)
   return writeQueue;
 }
 

@@ -9,6 +9,14 @@ export default defineConfig({
     fs: {
       allow: [path.resolve(__dirname, "../..")],
     },
+    proxy: {
+      // Proxy requests starting with '/api'
+      '/api': {
+        target: 'http://localhost:3001', // The address of your backend server
+        changeOrigin: true, // Needed for virtual hosted sites
+      },
+    }
   },
+  
 });
 
