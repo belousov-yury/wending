@@ -64,6 +64,6 @@ The following API endpoints will be available after deployment:
 ## Notes
 
 - The frontend is served statically
-- API routes are handled by Vercel serverless functions
+- API routes are handled by Vercel serverless functions using Node.js 20.x runtime
 - The application is configured to work with Vercel's routing system
 - Data is stored in memory for demo purposes (consider using a database for production)

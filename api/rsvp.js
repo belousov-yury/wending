@@ -85,5 +85,5 @@ function parseGuestsCount(n) {
 }
 
 export const config = {
-  runtime: 'nodejs18.x',
+  runtime: 'nodejs20.x',
 };
