@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "wedding-invitation-app",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
