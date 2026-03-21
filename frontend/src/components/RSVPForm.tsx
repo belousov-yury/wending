@@ -12,7 +12,7 @@ export default function RSVPForm() {
   const [answers, setAnswers] = useState<RSVPAnswers>({
     fullName: "",
     contact: "",
-    guestsCount: 2,
+    guestsCount: 1,
     willAttend: true,
     dietaryNotes: "",
     message: "",
@@ -37,6 +37,7 @@ export default function RSVPForm() {
         ...answers,
         contact: normalizePhoneOrEmail(answers.contact),
         dietaryNotes: answers.dietaryNotes?.trim() || undefined,
+        alcoholicNotes: answers.dietaryNotes?.trim() || undefined,
         message: answers.message?.trim() || undefined,
       };
 
@@ -161,7 +162,16 @@ export default function RSVPForm() {
         </label>
 
         <label className="field field--wide">
-          <span className="fieldLabel">Сообщение гостям / пожелания</span>
+          <span className="fieldLabel">Пожелания по алкоголю (при необходимости)</span>
+          <input
+            value={answers.alcoholicNotes ?? ""}
+            onChange={(e) => setAnswers((s) => ({ ...s, alcoholicNotes: e.target.value }))}
+            placeholder="Например: вино, шампанское"
+          />
+        </label>
+
+        <label className="field field--wide">
+          <span className="fieldLabel">Пожелания</span>
           <textarea
             value={answers.message ?? ""}
             onChange={(e) => setAnswers((s) => ({ ...s, message: e.target.value }))}

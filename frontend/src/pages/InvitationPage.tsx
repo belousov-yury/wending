@@ -11,7 +11,7 @@ export default function InvitationPage() {
         <article className="sheet" aria-label="Приглашение">
           <header className="sheetHero sheetHero--photo">
             <div className="sheetHeroTag">{invitationData.heroTagline}</div>
-            <h1 className="sheetHeroTitle">{invitationData.coupleTitle}</h1>
+            <h1 className="sheetHeroTitle">Дорогие гости!</h1>
             <p className="sheetHeroText">{invitationData.heroText}</p>
 
             <Link
@@ -63,8 +63,10 @@ export default function InvitationPage() {
 
           <div className="sheetDivider" aria-hidden="true" />
 
-          <section className="sheetSection" aria-label="2ГИС">
-            <div className="mapHint">Карта для ориентира по месту проведения.</div>
+          <section className="sheetSection">
+            <h2 className="sheetSectionTitle">Место проведения банкета</h2>
+            <div className="mapHint">Монe. ​Улица Ивана Крылова, 32 к2, Бийск, Алтайский край</div>
+              
             <TwoGisMap
               venueQuery={invitationData.locationText}
               locationText={invitationData.locationText}

@@ -4,16 +4,17 @@ export type RSVPAnswers = {
   guestsCount: number;
   willAttend: boolean;
   dietaryNotes?: string;
+  alcoholicNotes?: string;
   message?: string;
 };
 
 export const invitationData = {
-  coupleTitle: "Дорогие гости!",
+  coupleTitle: "Кирилл и Евангелина",
   heroTagline: "",
   heroText:
     "Мы будем рады разделить этот день с вами. Пожалуйста, подтвердите ваше присутствие — и если нужно, оставьте пожелания.",
   dateText: "2 июля 2026, в 16:00",
-  locationText: "Ресторан «Вендинг», г. Бийск",
+  locationText: "Шатёр «Моне», г. Бийск",
   dressCodeText: "Dress code: элегантный вечерний стиль",
   dressCodePalette: [
     { label: "", color: "#5C4536" },

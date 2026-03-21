@@ -6,8 +6,7 @@ export default function RSVPPage() {
       <div className="sheetWrap">
         <article className="sheet sheet--rsvp" aria-label="Анкета гостя">
           <header className="sheetHero sheetHero--rsvp">
-            <div className="sheetHeroTag">АНКЕТА</div>
-            <h1 className="sheetHeroTitle">Гостя</h1>
+            <h1 className="sheetHeroTitle">АНКЕТА ГОСТЯ</h1>
             <div className="sheetHeroText">
               Пожалуйста, заполните форму. Мы будем рады узнать о вашем участии.
             </div>

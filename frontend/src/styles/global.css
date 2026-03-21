@@ -323,12 +323,12 @@ a {
 
 .button--primary {
   border-color: rgba(123, 86, 60, 0.25);
-  background: linear-gradient(135deg, #5d4635, #8b6a53);
+  background: linear-gradient(135deg, #ffb37a, #8b6a53);
   color: #fff;
 }
 
 .button--primary:hover {
-  background: linear-gradient(135deg, #6d533f, #9f7b61);
+  background: linear-gradient(135deg, #AFBEA5, #5D6844);
   box-shadow: 0 12px 22px rgba(87, 66, 50, 0.34);
 }
 

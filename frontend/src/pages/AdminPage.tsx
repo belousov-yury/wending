@@ -10,6 +10,7 @@ type RSVPSubmission = {
   guestsCount: number;
   willAttend: boolean;
   dietaryNotes?: string;
+  alcoholicNotes?: string;
   message?: string;
 };
 
@@ -114,6 +115,7 @@ export default function AdminPage() {
                 it.fullName && it.contact && it.guestsCount && typeof it.willAttend === "boolean",
               );
               const dietaryComplete = Boolean((it.dietaryNotes ?? "").trim());
+              const alcoholicNotes = Boolean((it.alcoholicNotes ?? "").trim());
               const messageComplete = Boolean((it.message ?? "").trim());
               return (
                 <article className="guestCard" key={it.id}>
@@ -148,6 +150,10 @@ export default function AdminPage() {
                   <div className="guestRow">
                     <span className="guestLabel">Питание</span>
                     <span className="guestValue">{dietaryComplete ? it.dietaryNotes : "—"}</span>
+                  </div>
+                  <div className="guestRow">
+                    <span className="guestLabel">Питание</span>
+                    <span className="guestValue">{alcoholicNotes ? it.alcoholicNotes : "—"}</span>
                   </div>
                   <div className="guestRow">
                     <span className="guestLabel">Сообщение</span>
