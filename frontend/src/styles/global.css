@@ -479,8 +479,11 @@ a {
 
 .radioRow {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+}
+
+.radioRow .radio{
+  margin-right: 12px;
 }
 
 .radio {
@@ -794,9 +797,9 @@ a {
   outline: none;
 }
 
-.sheet--rsvp .radioRow {
+/* .sheet--rsvp .radioRow {
   gap: 16px;
-}
+} */
 
 .sheet--rsvp .formActions {
   margin-top: 18px;
