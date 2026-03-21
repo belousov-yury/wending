@@ -1,36 +1,52 @@
-// Vercel Serverless Function for handling RSVP submissions
-// Using Node.js runtime for compatibility
-const submissions = [];
-
-export default async function handler(request, response) {
-  if (request.method === 'OPTIONS') {
-    return response.status(200).json({ ok: true });
+// api/index.js
+export default async function handler(req, res) {
+  // Разрешаем CORS (для предварительных OPTIONS-запросов)
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    return res.status(200).json({ ok: true });
   }
 
-  const { method, query, body, url } = request;
+  // Получаем путь запроса (без query-параметров)
+  const url = req.url.split('?')[0];
 
-  if (method === 'GET' && url.includes('/api/health')) {
-    return response.status(200).json({ ok: true });
+  // GET /api/health
+  if (req.method === 'GET' && url === '/api/health') {
+    return res.status(200).json({ ok: true });
   }
 
-  if (method === 'POST' && url.includes('/api/rsvp')) {
-    const { fullName, contact, guestsCount, willAttend, dietaryNotes, message } = body;
+  // POST /api/rsvp
+  if (req.method === 'POST' && url === '/api/rsvp') {
+    // Vercel автоматически парсит JSON-тело, если Content-Type: application/json
+    const {
+      fullName,
+      contact,
+      guestsCount,
+      willAttend,
+      dietaryNotes,
+      message
+    } = req.body;
 
     const fullNameTrimmed = typeof fullName === 'string' ? fullName.trim() : '';
     const contactTrimmed = typeof contact === 'string' ? contact.trim() : '';
     const parsedGuestsCount = parseGuestsCount(guestsCount);
     const parsedWillAttend = typeof willAttend === 'boolean' ? willAttend : null;
-    const finalDietaryNotes =
-      typeof dietaryNotes === 'string' && dietaryNotes.trim()
-        ? dietaryNotes.trim()
-        : undefined;
-    const finalMessage =
-      typeof message === 'string' && message.trim() ? message.trim() : undefined;
+    const finalDietaryNotes = dietaryNotes?.trim() || undefined;
+    const finalMessage = message?.trim() || undefined;
 
-    if (!fullNameTrimmed) return response.status(400).json({ error: 'fullName is required' });
-    if (!contactTrimmed) return response.status(400).json({ error: 'contact is required' });
-    if (parsedGuestsCount === null) return response.status(400).json({ error: 'guestsCount must be a number from 1 to 20' });
-    if (parsedWillAttend === null) return response.status(400).json({ error: 'willAttend must be boolean' });
+    if (!fullNameTrimmed) {
+      return res.status(400).json({ error: 'fullName is required' });
+    }
+    if (!contactTrimmed) {
+      return res.status(400).json({ error: 'contact is required' });
+    }
+    if (parsedGuestsCount === null) {
+      return res.status(400).json({ error: 'guestsCount must be a number from 1 to 20' });
+    }
+    if (parsedWillAttend === null) {
+      return res.status(400).json({ error: 'willAttend must be boolean' });
+    }
 
     const id = `rsvp_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
     const submission = {
@@ -43,22 +59,28 @@ export default async function handler(request, response) {
       dietaryNotes: finalDietaryNotes,
       message: finalMessage,
     };
-    submissions.push(submission);
-    
-    return response.status(200).json({ ok: true, id, receivedAt: submission.receivedAt });
+    // Временно храним в памяти (при перезапуске функции данные сбрасываются)
+    // Для продакшена используйте базу данных
+    if (!global._rsvpSubmissions) global._rsvpSubmissions = [];
+    global._rsvpSubmissions.push(submission);
+
+    return res.status(200).json({
+      ok: true,
+      id,
+      receivedAt: submission.receivedAt,
+    });
   }
 
-  if (method === 'GET' && url.includes('/api/admin/rsvp')) {
-    const offsetRaw = Number(query.offset ?? 0);
-    const limitRaw = Number(query.limit ?? 200);
-
-    const offset = Number.isFinite(offsetRaw) && offsetRaw >= 0 ? Math.floor(offsetRaw) : 0;
-    const limit =
-      Number.isFinite(limitRaw) && limitRaw >= 1 && limitRaw <= 200 ? Math.floor(limitRaw) : 200;
-
-    const sorted = [...submissions].sort((a, b) => (a.receivedAt < b.receivedAt ? 1 : -1));
+  // GET /api/admin/rsvp
+  if (req.method === 'GET' && url === '/api/admin/rsvp') {
+    const submissions = global._rsvpSubmissions || [];
+    const offset = Math.max(0, parseInt(req.query.offset) || 0);
+    const limit = Math.min(200, parseInt(req.query.limit) || 200);
+    const sorted = [...submissions].sort((a, b) =>
+      a.receivedAt < b.receivedAt ? 1 : -1
+    );
     const items = sorted.slice(offset, offset + limit);
-    return response.status(200).json({
+    return res.status(200).json({
       items,
       total: sorted.length,
       offset,
@@ -66,15 +88,16 @@ export default async function handler(request, response) {
     });
   }
 
-  if (method === 'GET' && url.includes('/api/admin/rsvp/')) {
-    const pathParts = url.split('/');
-    const id = pathParts[pathParts.length - 1];
-    const item = submissions.find((s) => s.id === id);
-    if (!item) return response.status(404).json({ error: 'Not found' });
-    return response.status(200).json(item);
+  // GET /api/admin/rsvp/:id
+  if (req.method === 'GET' && url.startsWith('/api/admin/rsvp/')) {
+    const id = url.split('/').pop();
+    const submission = (global._rsvpSubmissions || []).find((s) => s.id === id);
+    if (!submission) return res.status(404).json({ error: 'Not found' });
+    return res.status(200).json(submission);
   }
 
-  return response.status(404).json({ error: 'Not found' });
+  // Если ни один маршрут не подошёл
+  return res.status(404).json({ error: 'Not found' });
 }
 
 function parseGuestsCount(n) {
