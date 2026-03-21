@@ -486,9 +486,12 @@ a {
 .radio {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   font-weight: 800;
   color: rgba(35, 31, 32, 0.76);
+}
+
+.radio input{
+  margin-right: 8px;
 }
 
 .formActions {
