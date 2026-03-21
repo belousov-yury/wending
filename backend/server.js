@@ -74,6 +74,11 @@ app.post("/api/rsvp", async (req, res) => {
     typeof body.dietaryNotes === "string" && body.dietaryNotes.trim()
       ? body.dietaryNotes.trim()
       : undefined;
+      
+    typeof body.alcoholicNotes === "string" && body.alcoholicNotes.trim()
+    ? body.alcoholicNotes.trim()
+    : undefined;
+    
   const message =
     typeof body.message === "string" && body.message.trim() ? body.message.trim() : undefined;
 
@@ -100,6 +105,7 @@ app.post("/api/rsvp", async (req, res) => {
     guestsCount,
     willAttend,
     dietaryNotes,
+    alcoholicNotes,
     message,
   };
 
