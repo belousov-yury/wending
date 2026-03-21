@@ -1,12 +1,12 @@
 {
   "builds": [
     {
-      "src": "frontend/**",
+      "src": "frontend/package.json",
       "use": "@vercel/static-build",
       "config": { "distDir": "dist" }
     },
     {
-      "src": "api/**",
+      "src": "api/**/*.js",
       "use": "@vercel/node"
     }
   ],
