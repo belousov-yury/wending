@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import type { RSVPAnswers } from "../lib/invitationData";
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "/.netlify/functions/api";
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "/functions/api";
 
 function normalizePhoneOrEmail(value: string) {
   return value.trim();

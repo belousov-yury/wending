@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "/.netlify/functions/api";
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "/functions/api";
 
 type RSVPSubmission = {
   id: string;
