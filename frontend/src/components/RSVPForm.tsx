@@ -46,7 +46,7 @@ export default function RSVPForm() {
         throw new Error(`Количество гостей должно быть минимум ${guestsCountMinMax.min}.`);
       }
 
-      const res = await fetch(`${apiBaseUrl}/api/rsvp`, {
+      const res = await fetch(`${apiBaseUrl}/rsvp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

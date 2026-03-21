@@ -44,7 +44,7 @@ export default function AdminPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${apiBaseUrl}/api/admin/rsvp?offset=0&limit=200`);
+      const res = await fetch(`${apiBaseUrl}/admin/rsvp?offset=0&limit=200`);
 
       if (!res.ok) {
         const maybeJson = await res.json().catch(() => null);
