@@ -75,10 +75,10 @@ app.post("/api/rsvp", async (req, res) => {
       ? body.dietaryNotes.trim()
       : undefined;
       
-    typeof body.alcoholicNotes === "string" && body.alcoholicNotes.trim()
+  const alcoholicNotes =  typeof body.alcoholicNotes === "string" && body.alcoholicNotes.trim()
     ? body.alcoholicNotes.trim()
     : undefined;
-    
+
   const message =
     typeof body.message === "string" && body.message.trim() ? body.message.trim() : undefined;
 
